@@ -160,7 +160,8 @@ ga('ec:addImpression', {
 |coupon	|text	|No	|상품 단위로 제공되는 프로모션ID |`promo_121212`|
 
 > `??` 인앱의 경우, brand와 name을 다르게 씀.. 어떻게 통일을?
-> |Key	|Type	|Required	|Description|sample|
+> 
+|Key	|Type	|Required	|Description|sample|
 |-----|-----|-----|-----|-----|
 |id	|숫자 10글자	|Yes*	| Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
 |name|	한글 50자, 영문 100자 이내	|Yes*	|`{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|체력회복 물약|
