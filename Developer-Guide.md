@@ -269,3 +269,4 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
  ga('send', 'pageview');
 </script>
 <!-- GA 끝 -->
+```
