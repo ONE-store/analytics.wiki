@@ -1,7 +1,7 @@
 
-> [HIT builder](https://ga-dev-tools.appspot.com/hit-builder/)
-
+[toc]
 # HIT 구성 가이드
+> [HIT builder](https://ga-dev-tools.appspot.com/hit-builder/)
 
 - Pageviews/Screenviews
 - Events
@@ -14,7 +14,7 @@
 
 |param|M/O|example|details|
 |-----|-----|-----|-----|
-|tid|M|UA-XXXXXXX-5<br /><br />UA코드를 모웹 것을 쓸 예정 |
+|tid|M|UA-XXXXXXX-5|UA코드|
 |cid|M|b9b4f9ed-606a-4286-bf93-9a3501f4f9f7|기기식별자(UUID)|
 |userId|O|US20160720000012121|사용자 식별자(userKey)|
 
@@ -46,7 +46,7 @@ ga('send', 'pageview');
 
 |param|M/O|example|details|
 |-----|-----|-----|-----|
-|tid|M|UA-XXXXXXX-5<br /><br />UA코드를 모웹 것을 쓸 예정 |
+|tid|M|UA-XXXXXXX-5|UA코드|
 |cid|M|b9b4f9ed-606a-4286-bf93-9a3501f4f9f7|기기식별자(UUID)|
 |userID|O|US201607200000000|사용자 식별자|
 
@@ -197,33 +197,3 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 
 ~~|shipping	|currency	|No	|The shipping cost associated with the transaction.|~~
 
-# Reference
-
-## HIT
-
-|param|M/O|example|details|
-|-----|-----|-----|-----|
-|tid|M|UA-XXXXXXX-5<br /><br />UA코드를 모웹 것을 쓸 예정 |
-|dataLayer|M|GTM-TKG35V|QA코드:GTM-PPCF48<br />상용코드:GTM-TKG35V|
-|cid|O|b9b4f9ed-606a-4286-bf93-9a3501f4f9f7|기기식별자(deviceKey / UUID)|
-|userID|O|US20160604000123456789|사용자 식별자(userKey)|
-
-### 웹 sample code (anonymous)
-
-- `</body>` 위에 아래 코드를 넣어주십시오.
-- `Client_ID` 는 {CCS} 에서 `UUID` 를 받아서 넣어 주십시오 
-
-```{javascript}
-<!-- Google analytics -->
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-// 로그인이 없는 데스크톱웹/모바일웹은 아래 코드를 추가
- ga('create', 'UA-XXXXXXX-5', 'auto');
- ga('send', 'pageview');
-</script>
-<!-- GA 끝 -->
-```
