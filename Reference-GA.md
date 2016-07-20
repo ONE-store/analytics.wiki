@@ -33,6 +33,10 @@ if (웹로그인 또는 웹뷰) {
 	ga('create', 'UA-XXXXXXX-5', 'auto');
 }
 
+ga('require', 'ec');                // 전자상거래 플러그인 호출    
+ga('set', '&cu', 'KRW');            // 원화로 설정
+
+
 ga('send', 'pageview');
 
 ```
@@ -88,20 +92,8 @@ ga('send', 'pageview');
 	- 중요 이벤트란, 다운로드/구매/환불 등 [Transaction](#Transactions)에 해당 하는 이벤트를 의미한다.
 - 일반 이벤트는 웹에서 처리한다.  (`ga('send', 'event')` )
 
-### firebase 사용자 ID
 
-`public void setUserId (String id)`
-
-|param|max|M/O|example|details|
-|-----|-----|-----|-----|-----|
-|id|36|O|US201607200000|사용자 ID|
-
-### firebase Event
-
-앱당 최대 500 타입, 각 이벤트당 최대 25개의 파라미터를 생성해서 보낼 수 있음
-
-
-## Transactions 
+## 샵클 Transactions 
 향상된 전자 상거래 기준으로 `HIT`를 수집, 발행
 
 ### impressionFieldObject
@@ -121,7 +113,7 @@ ga('send', 'pageview');
 
 - - - 
 
-**List Type reference** 
+#### list_type_reference
 
 |List type|Description|
 |-----|-----|
@@ -134,6 +126,21 @@ ga('send', 'pageview');
 |topgrossing|최고매출|
 |topselling_new|신규인기|
 |`??`기타 등등|등등|
+
+
+
+```javascript
+ga('ec:addImpression', { 
+    'id': 'OA00699045',  
+    'name': '검과마법 for Kakao',
+    'brand': 'Longtu Korea Inc.', 
+    'category': '게임/롤플레잉', 
+    'price': '0', 
+    'list': 'Search Results',
+    'position': 1        
+});
+
+```
 
 
 
@@ -160,8 +167,18 @@ ga('send', 'pageview');
 |brand	|text	|No	|모상품명|히트|
 
 
+```javascript
+ga('ec:addProduct', { 
+    'id': 'OA00699045',  
+    'name': '검과마법 for Kakao',
+    'brand': 'Longtu Korea Inc.', 
+    'category': '게임/롤플레잉', 
+    'price': '0', 
+    'quantity':1
+});
 
-~~position	|integer	No	The product's position in a list or collection (e.g. 2).~~
+```
+
 
 
 ### promoFieldObject
@@ -174,6 +191,16 @@ ga('send', 'pageview');
 |name	|text	|Yes*	|promotion 명|Summer Sale|
 |creative	|text	|No	|`??`|summer_banner2|
 |position	|text	|No	|`??`creative 의 위치|banner_slot_1|
+
+```javascript
+
+ga('ec:addPromo', {               
+    'id': 'PROMO_1234',             // Promotion ID. Required (string).
+    'name': 'Summer Sale',          // Promotion name (string).
+    'creative': 'summer_banner2',   // Creative (string).
+    'position': 'banner_slot1'      // Position  (string).
+});
+```
 
 ### actionFieldObject
 
@@ -189,23 +216,137 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 |refund	|환불 버튼 클릭|어드민|
 |promo_click|프로모션 배너 클릭|상세 페이지|
 
->~~|add	|쇼핑카트에 넣는 것|~~
->
-~~|remove	|쇼핑카트에서 제거|~~
 
 **params**
 
 |Key	|Value Type	|Required	|Description|Sample|
 |-----|-----|-----|-----|-----|
-|id	|text	|Yes*	|상품ID 또는 TxID(결제, 환불의 경우)|`OA00699045`|
+|id	|text	|Yes*	|TxID|`TSTORE00420160301000001`|
 |affiliation	|text	|No	|판매사 정보(`EXPO_SELLER_NM`)|Longtu Korea Inc.|
-|revenue	|currency	|No	|거래금액|2000|
+|revenue	|currency	|No	|거래금액, 무료 다운로드의 경우 0|2000|
 |tax	|currency	|No	|세금|`??` 10%를 계산해줄까..?|
 |coupon	|text	|No	|구매 당시 사용한 쿠폰번호|`coupon20160720`|
 |list	|text	|No	|`?? 쓸 일이 있나?`The list that the associated products belong to. Optional.
 |step	|integer	|No	|인앱결제에서 사용하는 step 옵션||
 |option	|text	|No	|인앱결제에서 사용하는 추가 기능||
 
+#### 무료 다운로드 
 
-~~|shipping	|currency	|No	|The shipping cost associated with the transaction.|~~
+```javascript
+ga('ec:setAction', 'purchase', {
+    'id': 'TSTORE00420160301000001',
+    'affiliation': '(주)넥슨',
+    'revenue': '0' // 유료상품인 경우는 checkout 이후 적용
+
+});
+```
+
+#### 유료 다운로드 
+
+> 아래 [checkout](#checkout) 항목을 참고
+
+- - -
+
+## 인앱결제(PP) Transactions
+
+> 인앱결제의 경우, impression, product, purchase 가 달라짐
+ 
+
+
+### impressionFieldObject
+
+> [3rd party 개발자 옵션 참고](https://github.com/ONE-store/analytics/wiki/3rd-Party-Reference)
+
+
+### productFieldObject
+
+|Key    |Type   |Required   |Description|sample|
+|-----|-----|-----|-----|-----|
+|id |숫자 10글자    |Yes*   | Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
+|name|  한글 50자, 영문 100자 이내  |Yes*   |`{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|체력회복 물약|
+|brand  |text   |No |모상품명|히트|
+|category   |text   |No |모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `게임/롤플레잉`|
+|price  |currency   |No |상품가격|2000|
+|variant|text|No|개발사 TID|ex) T_BPAY_03_201606090588479|
+
+
+> `??` 상품의 자동 적용 쿠폰의 경우는 변경될 수 있는데..차라리 프로모션 정보로 따로 보는 것이 맞을까?
+
+
+```javascript
+ga('ec:addProduct', { 
+    'id': 'OA00698376/0000000011',  
+    'name': '체력회복 물약',
+    'brand': '히트', 
+    'category': '게임/롤플레잉', 
+    'price': '20000', 
+    'variant':'T_BPAY_03_201606090588479'
+});
+
+```
+
+
+### promoFieldObject
+
+> 상품정보에 자동 또는 사용자의 onClick 이벤트로 선택돼서 보여지는 프로모션 정보를 아래와 같은 정보로 전달함
+
+|Key    |Value Type |Required   |Description|Sample|
+|--|--|--|--|--|
+|id |text   |Yes*   |선택된 프로모션의 ID |CID2016030100001|
+|name   |text   |Yes*   |프로모션 이름  |런칭 기념 100% 캐시백|
+
+> `??` `addpromo` 는  ` campaign_code` 등을 넣을 수 있을까? 검토가 더 필요함  
+
+
+### actionFieldObject: checkout
+
+#### 1. 할인 및 보조 결제 수단
+
+```javascript
+$('할인선택_버튼').click(function(){
+    ga('ec:setAction','checkout', {
+        /* 
+        할인 및 보조 결제 수단은 1
+        + 로 구분해서 옵션명을 전달
+        
+        'step': 1, 
+        'option': '할인 및 결제수단:' + {{결제수단 숫자}},
+        'dimension1': '할인명',
+        'metric1': 할인금액
+        */
+        
+        'step': 1, 
+        'option': '할인 및 결제수단:' + "2",
+        'dimension1': 'OK캐시백',
+        'metric1': "5000",
+        'dimension2': '문화상품권',
+        'metric2': "5000"
+    });
+});
+```
+
+#### 2. 주 결제 방법 선택
+
+```javascript
+$('주결제선택_버튼').click(function(){
+    ga('ec:setAction','checkout_option',
+    {
+        'step': 2,
+        'option': '네이버페이'
+    });
+});
+```
+
+#### 3. 결제 완료 (영수증)
+
+```javascript
+ga('ec:setAction', 'purchase', {
+    'id': 'TSTORE00420160301000001',
+    'affiliation': '(주)넥슨',
+    'revenue': '20000',
+    // 검토 대상
+    'coupon': 'CID2016030100001'
+});
+```
+
 
