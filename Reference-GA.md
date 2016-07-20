@@ -140,6 +140,17 @@ ga('ec:addImpression', {
     'position': 1        
 });
 
+ga('ec:addImpression', {
+    'id': 'OA00699046',
+    'name': 'YouTube Organic T-Shirt',
+    'category': 'Apparel/T-Shirts',
+    'brand': 'YouTube',
+    'list': 'Search Results',
+    'position': 2
+});
+
+
+
 ```
 
 
@@ -163,7 +174,7 @@ ga('ec:addImpression', {
 > 
 |Key	|Type	|Required	|Description|sample|
 |-----|-----|-----|-----|-----|
-|id	|숫자 10글자	|Yes*	| Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
+|id	|String|Yes*	| Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
 |name|	한글 50자, 영문 100자 이내	|Yes*	|`{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|체력회복 물약|
 |brand	|text	|No	|모상품명|히트|
 
@@ -263,7 +274,7 @@ ga('ec:setAction', 'purchase', {
 
 |Key    |Type   |Required   |Description|sample|
 |-----|-----|-----|-----|-----|
-|id |숫자 10글자    |Yes*   | Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
+|id |String|Yes*   | Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
 |name|  한글 50자, 영문 100자 이내  |Yes*   |`{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|체력회복 물약|
 |brand  |text   |No |모상품명|히트|
 |category   |text   |No |모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `게임/롤플레잉`|
@@ -350,4 +361,46 @@ ga('ec:setAction', 'purchase', {
 });
 ```
 
+### actionFieldObject: checkout
 
+adminPOC refund 를 Measurement Protocol (http post)로 전송
+
+|Key    |Type   |Required   |Description|sample|
+|-----|-----|-----|-----|-----|
+|pr<productIndex>id |String    |Yes*   | Product SKU<br/><br/>{aid}/{product_id}|`pr1id=OA00698376%20000000011`| 
+|pr<productIndex>nm| 한글 50자, 영문 100자 이내 |Yes*   |`{인앱상품명}` 을 url excaping|`pr1nm=체력회복 물약`|
+|pr<productIndex>br |text   |Yes |모상품명|`pr1br=HIT`|
+|pr<productIndex>ca |text   |Yes |모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `pr1ca=게임/롤플레잉`|
+|pr<productIndex>pr   |currency   |Yes |상품가격|`pr1pr=2000`|
+|pr<productIndex>qt  |integer|Yes|수량 |`pr1qt=1`|
+|pr<productIndex>va |text|No|개발사 TID|`pr1va=T_BPAY_03_201606090588479`|
+|pa|text|Yes |액션 = 환불|`pa=refund`|
+|ti|text|Yes |TxID|`ti=TSTORE00420160301000001`|
+
+
+
+```http
+POST /collect HTTP/1.1
+User-Agent: {user_agent_string}
+Host: www.google-analytics.com
+
+// payload_data
+v=1&t=transaction&tid=UA-XXXXXXX-5&cid=e6b96b7f-cecb-44ed-a738-f5ac10569854&uid=US20160720000000000&pr1id=OA00698376%2F0000000011&pr1nm=%EC%B2%B4%EB%A0%A5%ED%9A%8C%EB%B3%B5%20%EB%AC%BC%EC%95%BD&pr1br=HIT&pr1ca=%EA%B2%8C%EC%9E%84%2F%EB%A1%A4%ED%94%8C%EB%A0%88%EC%9E%89&pr1pr=2000&pr1va=T_BPAY_03_201606090588479&pr1qt=1&pa=refund&ti=TSTORE00420160301000001
+```
+
+
+```javascript
+// 해석을 위해서 참고용으로 제공함
+
+ga('ec:addProduct', { 
+    'id': 'OA00698376/0000000011',  
+    'name': '체력회복 물약',
+    'brand': '히트', 
+    'category': '게임/롤플레잉', 
+    'price': '20000', 
+    'variant':'T_BPAY_03_201606090588479'
+});
+
+ga('ec:setAction', 'refund', {
+  'id': 'TSTORE00420160301000001',       // TxID partial refund.
+});
