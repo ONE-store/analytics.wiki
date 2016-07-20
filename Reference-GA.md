@@ -255,7 +255,7 @@ ga('ec:setAction', 'purchase', {
 
 #### 유료 다운로드 
 
-> 아래 [checkout](#checkout) 항목을 참고
+> 아래 [checkout](#actionfieldobject-checkout) 항목을 참고
 
 - - -
 
