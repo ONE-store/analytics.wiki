@@ -66,7 +66,19 @@ ga('send', 'pageview');
 
 |Activity 명| 라벨| 웹 주소(dp)|웹 title(dt)|
 |-----|-----|-----|-----|
-||||
+|||/mobilepoc/main/main.omp|ONEstore 메인|
+|||/mobilepoc/game/main.omp|ONEstore 게임메인|
+|||/mobilepoc/apps/main.omp|ONEstore 앱 메인|
+|||/mobilepoc/tv/main.omp?||ONEstore tv방송 메인|
+|||/mobilepoc/movie/main.omp|ONEstore 영화 메인|
+|||/mobilepoc/ebook/main.omp|ONEstore ebook 메인|
+|||/mobilepoc/comic/main.omp|ONEstore 만화 메인|
+|||/mobilepoc/music/main.omp|ONEstore 음악 메인|
+|||/mobilepoc/shopping/main.omp|ONEstore 쇼핑 메인|
+|||/mobilepoc/webtoon/weekdayList.omp|ONEstore 웹툰 요일별 목록|
+|||/mobilepoc/webtoon/genreList.omp|ONEstore 웹툰 장르별 목록|
+|||/mobilepoc/card/cardLandingPage.omp?cardId=CRD\d*|ONEstore 카드<br /><br />인기 랭킹 등 |
+|||/mobilepoc/tstore/promptWinEvent.omp|즉시 당첨 이벤트 페이지|
 
 
 
