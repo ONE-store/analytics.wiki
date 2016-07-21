@@ -71,21 +71,22 @@ ga('send', 'pageview');
 
 |Activity 명| 라벨| 웹 주소(dp)|웹 title(dt)|
 |-----|-----|-----|-----|
-|||/mobilepoc/main/main.omp|ONEstore 메인|
-|||/mobilepoc/game/main.omp|ONEstore 게임메인|
-|||/mobilepoc/apps/main.omp|ONEstore 앱 메인|
-|||/mobilepoc/tv/main.omp?||ONEstore tv방송 메인|
-|||/mobilepoc/movie/main.omp|ONEstore 영화 메인|
-|||/mobilepoc/ebook/main.omp|ONEstore ebook 메인|
-|||/mobilepoc/comic/main.omp|ONEstore 만화 메인|
-|||/mobilepoc/music/main.omp|ONEstore 음악 메인|
-|||/mobilepoc/shopping/main.omp|ONEstore 쇼핑 메인|
-|||/mobilepoc/webtoon/weekdayList.omp|ONEstore 웹툰 요일별 목록|
-|||/mobilepoc/webtoon/genreList.omp|ONEstore 웹툰 장르별 목록|
-|||/mobilepoc/card/cardLandingPage.omp?cardId=CRD\d*|ONEstore 카드<br /><br />인기 랭킹 등 |
+|||/mobilepoc/search/searchMain.omp |검색 메인|
+|||/mobilepoc/search/integrateSearch.omp |통합 검색  |
+|||/mobilepoc/search/integrateSearch.omp |검색 결과 없을시    |
+|||/mobilepoc/search/categorySearch.omp  |카테고리 검색    |
+|||/mobilepoc/main/main.omp|모바일웹 메인  |
+|||/mobilepoc/{카테고리명}/main.omp|카테고리별 메인|
+|||/mobilepoc/card/cardLandingPage.omp?cardId=CRD\d*|카드: 랭킹/운영자 추천/테마 추천/자동 데이터 타입/카테고리 베스트 (쇼핑, 음악만 존재)|
+|||/mobilepoc/webtoon/weekdayList.omp|요일별 웹툰 리스트  / 회차별 웹툰 리스트  |
+|||/mobilepoc/webtoon/genreList.omp|장르별 웹툰 리스트 | 
+|||/mobilepoc/webtoon/webtoonDetail.omp|웹툰 상세|
 |||/mobilepoc/tstore/promptWinEvent.omp|즉시 당첨 이벤트 페이지|
 
-
+> `??` 
+> - 카드로 구분된 항목(랭킹 등) 어떻게 추적할 것인가?
+> - 아래의 [리스트 화면의 종류](list_type_reference)와 위의 화면 단위 통합을 어떻게 엮을 것인가?
+> - 웹으로 보낼까? 웹뷰로 보낼까?
 
 ## Events
 
@@ -112,7 +113,6 @@ ga('send', 'pageview');
 |position	|integer	|No	|몇번째 아이템인지를 위부터 [1~#] |`1`|
 |price	|currency	|No	|유료인 경우, 상품 가격|2000|
 
-- - - 
 
 #### list_type_reference
 
