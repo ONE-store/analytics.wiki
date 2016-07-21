@@ -19,7 +19,8 @@
 |userId|O|US20160720000012121|사용자 식별자(userKey)|
 
 
-```javascript
+```{javascript}
+
 
 var deviceKey = 'CCS의 device 식별자(UUID)'
 var userKey = 'CCS의 user 식별자'
@@ -129,25 +130,37 @@ ga('send', 'pageview');
 
 
 
-```javascript
-ga('ec:addImpression', { 
-    'id': 'OA00699045',  
-    'name': '검과마법 for Kakao',
-    'brand': 'Longtu Korea Inc.', 
-    'category': '게임/롤플레잉', 
-    'price': '0', 
-    'list': 'Search Results',
-    'position': 1        
-});
+```{javascript}
 
-ga('ec:addImpression', {
-    'id': 'OA00699046',
-    'name': 'YouTube Organic T-Shirt',
-    'category': 'Apparel/T-Shirts',
-    'brand': 'YouTube',
-    'list': 'Search Results',
-    'position': 2
-});
+// 클릭 이벤트
+$('객채').click(function(){
+    // impression 추가
+    ga('ec:addImpression', { 
+        'id': 'OA00699045',  
+        'name': '검과마법 for Kakao',
+        'brand': 'Longtu Korea Inc.', 
+        'category': '게임/롤플레잉', 
+        'price': '0', 
+        'list': 'Search Results',
+        'position': 3        
+    });
+    
+    // 상품정보 추가
+    ga('ec:addProduct', { 
+        'id': 'OA00699045',  
+        'name': '검과마법 for Kakao',
+        'brand': 'Longtu Korea Inc.', 
+        'category': '게임/롤플레잉', 
+        'price': '0', 
+        'quantity':1
+    });
+    
+    // click action.
+    ga('ec:setAction', 'click', {
+        'list': 'Search Results'
+    });
+
+};
 
 
 
@@ -179,7 +192,8 @@ ga('ec:addImpression', {
 |brand	|text	|No	|모상품명|히트|
 
 
-```javascript
+```{javascript}
+
 ga('ec:addProduct', { 
     'id': 'OA00699045',  
     'name': '검과마법 for Kakao',
@@ -204,7 +218,8 @@ ga('ec:addProduct', {
 |creative	|text	|No	|`??`|summer_banner2|
 |position	|text	|No	|`??`creative 의 위치|banner_slot_1|
 
-```javascript
+```{javascript}
+
 
 ga('ec:addPromo', {               
     'id': 'PROMO_1234',             // Promotion ID. Required (string).
@@ -244,7 +259,8 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 
 #### 무료 다운로드 
 
-```javascript
+```{javascript}
+
 ga('ec:setAction', 'purchase', {
     'id': 'TSTORE00420160301000001',
     'affiliation': '(주)넥슨',
@@ -285,7 +301,8 @@ ga('ec:setAction', 'purchase', {
 > `??` 상품의 자동 적용 쿠폰의 경우는 변경될 수 있는데..차라리 프로모션 정보로 따로 보는 것이 맞을까?
 
 
-```javascript
+```{javascript}
+
 ga('ec:addProduct', { 
     'id': 'OA00698376/0000000011',  
     'name': '체력회복 물약',
@@ -314,7 +331,8 @@ ga('ec:addProduct', {
 
 #### 1. 할인 및 보조 결제 수단
 
-```javascript
+```{javascript}
+
 $('할인선택_버튼').click(function(){
     ga('ec:setAction','checkout', {
         /* 
@@ -339,7 +357,8 @@ $('할인선택_버튼').click(function(){
 
 #### 2. 주 결제 방법 선택
 
-```javascript
+```{javascript}
+
 $('주결제선택_버튼').click(function(){
     ga('ec:setAction','checkout_option',
     {
@@ -351,7 +370,8 @@ $('주결제선택_버튼').click(function(){
 
 #### 3. 결제 완료 (영수증)
 
-```javascript
+```{javascript}
+
 ga('ec:setAction', 'purchase', {
     'id': 'TSTORE00420160301000001',
     'affiliation': '(주)넥슨',
@@ -379,7 +399,7 @@ adminPOC refund 를 Measurement Protocol (http post)로 전송
 
 
 
-```http
+```{http}
 POST /collect HTTP/1.1
 User-Agent: {user_agent_string}
 Host: www.google-analytics.com
@@ -389,7 +409,8 @@ v=1&t=transaction&tid=UA-XXXXXXX-5&cid=e6b96b7f-cecb-44ed-a738-f5ac10569854&uid=
 ```
 
 
-```javascript
+```{javascript}
+
 // 해석을 위해서 참고용으로 제공함
 
 ga('ec:addProduct', { 
