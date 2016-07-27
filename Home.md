@@ -25,25 +25,48 @@ ONE스토어의 경우 웹/샵클/웹뷰 등 동일한 상품을 전시하는 �
 * 전자상거래 HIT 등 필요한 것만 추가로 GA로 보내자 (MP)
 * 꼭 이벤트는 `firebase` 로도 수집해서 raw 데이터를 남기자
 
+![enter image description here](https://lh3.googleusercontent.com/-BO2_Pfq8oy0/V5hAVfAtOOI/AAAAAAAAe_A/q-ZpystGhSoqxPXkze09Civec2ajAFISwCKgB/s0/mobileWebSample.png "mobileWebSample.png")
 
 
 ## 스토리보드 
 
-![enter image description here](https://lh3.googleusercontent.com/Rv7I3z1dOb_uxEWJlrDAlsZIX0LjYnayyLzcXpyGj92fLwG3KMVq0mYS3nZLcKRFExJUBrCm=s0 "001.png")
+![enter image description here](https://lh3.googleusercontent.com/SU3ZkIkHS4rfIR3goQLur7tbQzPnUz5ACIqEUCcWDhIbVuB0tymNPgzxuoNns_pEw1qkQn60=s480 "001.png")
 
 ```{javascript}
 // 클릭 이벤트
 $('객채').click(function(){
+
     // impression 추가
+    ga('ec:addImpression', { 
+        'id': 'OA00699043',  
+        'name': '크라이',
+        'brand': '(주)아이덴티티 모바일', 
+        'category': '게임/롤플레잉', 
+        'price': '0', 
+        'list': 'CRD0000551(강력 추천 Hot 게임)',
+        'position': 1        
+    });
+    
+    ga('ec:addImpression', { 
+        'id': 'OA00699044',  
+        'name': '헬리오스',
+        'brand': 'uqsoft', 
+        'category': '게임/롤플레잉', 
+        'price': '0', 
+        'list': 'CRD0000551(강력 추천 Hot 게임)',
+        'position': 2        
+    });
+
     ga('ec:addImpression', { 
         'id': 'OA00699045',  
         'name': '검과마법 for Kakao',
         'brand': 'Longtu Korea Inc.', 
         'category': '게임/롤플레잉', 
         'price': '0', 
-        'list': 'Search Results',
+        'list': 'CRD0000551(강력 추천 Hot 게임)',
         'position': 3        
     });
+
     
     // 상품정보 추가
     ga('ec:addProduct', { 
@@ -57,17 +80,17 @@ $('객채').click(function(){
     
     // click action.
     ga('ec:setAction', 'click', {
-        'list': 'Search Results'
+        'list': 'CRD0000551(강력 추천 Hot 게임)'
     });
 
 };
 
 ```
 
-
 ![enter image description here](https://lh3.googleusercontent.com/y2thIx-wSr3an3k9umPaKJgGg8d33S3mhSjtGEnZFFKkrZCkL8V4uxEacI1IVmq_KPhwjeRR=s0 "002.png")
 
 **모바일 웹**
+
 ```{javascript}
 // 클릭 이벤트
 $('다운로드 버튼').click(function(){

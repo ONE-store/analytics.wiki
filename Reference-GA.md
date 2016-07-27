@@ -104,29 +104,22 @@ ga('send', 'pageview');
 
 |Key	|Value Type	|Required	|Description|Sample|
 |------|-----|-----|-----|-----|
-|id	|text	|Yes*	|AID |`OA00699045`|
+|id	|text	|Yes*	|AID |OA00699045|
 |name	|text	|Yes*	|상품명|검과마법 for Kakao|
-|list	|text	|No	|상품정보가 노출되는 화면*<br /><br />아래 상세 구분 참고|`Search Results`|
+|list	|text	|No	|`{{cardID}}` ( `{{cardLabel}}` ) |CRD0000551(강력 추천 Hot 게임)|
 |brand	|text	|No	|판매사명|Longtu Korea Inc.|
 |category	|text	|No	|모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `게임/롤플레잉`|
-|variant	|text	|No	|쇼핑 등에서 A/B 테스트용으로 사용`??` |`black color`|
-|position	|integer	|No	|몇번째 아이템인지를 위부터 [1~#] |`1`|
+|variant	|text	|No	|쇼핑 등에서 A/B 테스트용으로 사용`??` |black color|
+|position	|integer	|No	|몇번째 아이템인지를 위부터 [1~#] |1|
 |price	|currency	|No	|유료인 경우, 상품 가격|2000|
 
 
 #### list_type_reference
 
-|List type|Description|
-|-----|-----|
-|search_results|검색결과|
-|featured_card_{card id} |노출 카드|
-|fearured_card_detail_{card id}|노출 카드 상세|
-|`??` event...이벤트는 어떻게 처리를?|이벤트?|
-|topselling_free|무료베스트|
-|topselling_paid|유료베스트|
-|topgrossing|최고매출|
-|topselling_new|신규인기|
-|`??`기타 등등|등등|
+|List type|Description|Sample|
+|-----|-----|-----|
+|search_results|검색결과|Search_results|
+|`{{cardID}}` ( `{{cardLabel}}` )| 카즈 |CRD0000551(강력 추천 Hot 게임)|
 
 
 
@@ -209,12 +202,15 @@ ga('ec:addProduct', {
 
 ### promoFieldObject
 
-> - 상품 상세 또는 결제창에서 제공하는 프로모션ID를 바탕으로 자동으로 프로모션 효과를 분석해줌
+![enter image description here](https://lh3.googleusercontent.com/-BO2_Pfq8oy0/V5hAVfAtOOI/AAAAAAAAe_A/q-ZpystGhSoqxPXkze09Civec2ajAFISwCKgB/s0/mobileWebSample.png "mobileWebSample.png")
+
+
+배너 카드들의 경우 활용함
 
 |Key	|Value Type	|Required	|Description|Sample|
 |------|-----|-----|-----|-----|
-|id	|text	|Yes*	|promotion ID |PROMO_1234|
-|name	|text	|Yes*	|promotion 명|Summer Sale|
+|id	|text	|Yes*	|promotion ID |EVENT_160721215456|
+|name	|text	|Yes*	|promotion 명|인기게임 10종 마일리지 따블 업 이벤트|
 |creative	|text	|No	|`??`|summer_banner2|
 |position	|text	|No	|`??`creative 의 위치|banner_slot_1|
 
@@ -222,10 +218,10 @@ ga('ec:addProduct', {
 
 
 ga('ec:addPromo', {               
-    'id': 'PROMO_1234',             // Promotion ID. Required (string).
-    'name': 'Summer Sale',          // Promotion name (string).
-    'creative': 'summer_banner2',   // Creative (string).
-    'position': 'banner_slot1'      // Position  (string).
+    'id': 'EVENT_160721215456',             
+    'name': '인기게임 10종 마일리지 따블 업 이벤트',
+    // 'creative': 'summer_banner2', 
+    // 'position': 'banner_slot1'    
 });
 ```
 
