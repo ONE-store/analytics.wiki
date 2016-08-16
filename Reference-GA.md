@@ -386,7 +386,7 @@ ga('ec:setAction', 'purchase', {
 });
 ```
 
-### actionFieldObject: checkout
+### actionFieldObject: refund
 
 adminPOC refund 를 Measurement Protocol (http post)로 전송
 
