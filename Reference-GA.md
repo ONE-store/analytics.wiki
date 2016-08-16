@@ -86,6 +86,7 @@ ga('send', 'pageview');
 |||/mobilepoc/tstore/promptWinEvent.omp|즉시 당첨 이벤트 페이지|
 
 > `??` 
+> - 모웹과 샵클을 연결시켜야 하는 이유는? (현재 기준이라면 모웹도 사전정의된 URL 뒤에 파라메터가 잔뜩 붙는 구조)
 > - 카드로 구분된 항목(랭킹 등) 어떻게 추적할 것인가?
 > - 아래의 [리스트 화면의 종류](list_type_reference)와 위의 화면 단위 통합을 어떻게 엮을 것인가?
 > - 웹으로 보낼까? 웹뷰로 보낼까?
@@ -180,12 +181,12 @@ $('객채').click(function(){
 |name	|text	|Yes*	|상품명|검과마법 for Kakao|
 |brand	|text	|No	|판매사명|Longtu Korea Inc.|
 |category	|text	|No	|모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `게임/롤플레잉`|
-|variant	|text	|No	|상세 페이지의 A/B 테스트용으로 사용|`banner 표시 or not`|
+|variant	|text	|No	|`??`|`banner 표시 or not`|
 |price	|currency	|No	|유료인 경우, 상품 가격|2000|
-|quantity	|integer	|No	|쇼핑의 경우 갯수를 사용함`??`|2|
+|quantity	|integer	|No	|멀티 구매의 경우 갯수를 사용함|2|
 |coupon	|text	|No	|상품 단위로 제공되는 프로모션ID |`promo_121212`|
 
-> `??` 인앱의 경우, brand와 name을 다르게 씀.. 어떻게 통일을?
+> `??` PP의 경우, brand와 name을 다르게 씀.. 어떻게 통일을?
 > 
 |Key	|Type	|Required	|Description|sample|
 |-----|-----|-----|-----|-----|
@@ -242,11 +243,11 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 |-----|-----|-----|
 |click	|상품 정보 클릭 |리스트 목록|
 |detail	|더보기 클릭 |상세 페이지<br />`??`카드의 더보기는?|
-|checkout	|결제 상세|인앱결제|
-|checkout_option	|인앱결제|
-|purchase	|제품 다운로드/구매버튼 클릭|상세 페이지|
+|checkout	|결제 첫 페이지 진입|제품 상세 or 상품 내 결제화면 -> 유료결제|
+|checkout_option|결제 옵션전달	|유료결제|
+|purchase	|결제 완료|무료상품 다운로드 or 유료결제|
 |refund	|환불 버튼 클릭|어드민|
-|promo_click|프로모션 배너 클릭|상세 페이지|
+|promo_click|프로모션 배너 클릭|상세 페이지|`??`
 
 
 **params**
@@ -259,8 +260,8 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 |tax	|currency	|No	|세금|`??` 10%를 계산해줄까..?|
 |coupon	|text	|No	|구매 당시 사용한 쿠폰번호|`coupon20160720`|
 |list	|text	|No	|`?? 쓸 일이 있나?`The list that the associated products belong to. Optional.
-|step	|integer	|No	|인앱결제에서 사용하는 step 옵션||
-|option	|text	|No	|인앱결제에서 사용하는 추가 기능||
+|step	|integer	|No	|유료결제에서 사용하는 step 옵션||
+|option	|text	|No	|유료결제에서 사용하는 추가 기능||
 
 #### 무료 다운로드 
 
@@ -360,7 +361,7 @@ $('할인선택_버튼').click(function(){
 });
 ```
 
-#### 2. 주 결제 방법 선택
+#### 2. 주 결제 방법 선택 
 
 ```{javascript}
 
@@ -373,7 +374,7 @@ $('주결제선택_버튼').click(function(){
 });
 ```
 
-#### 3. 결제 완료 (영수증)
+#### 3. 결제 완료 (영수증) `??` step을 나눌 필요가 있을지? 결제완료로 합치는 방법은?
 
 ```{javascript}
 
@@ -402,7 +403,7 @@ adminPOC refund 를 Measurement Protocol (http post)로 전송
 |pa|text|Yes |액션 = 환불|`pa=refund`|
 |ti|text|Yes |TxID|`ti=TSTORE00420160301000001`|
 
-
+`??` 여러 개의 상품을 동시에 취소할 경우, <productIndex> 값을 올려서 처리한다. 
 
 ```{http}
 POST /collect HTTP/1.1
