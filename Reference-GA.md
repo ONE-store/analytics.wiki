@@ -122,7 +122,14 @@ ga('send', 'pageview');
 |-----|-----|-----|
 |search_results|검색결과|Search_results|
 |`{{cardID}}` ( `{{cardLabel}}` )| 카드 |CRD0000551(강력 추천 Hot 게임)|
-
+|`{{cardID}}` ( `{{cardLabel}}` )/detail| 카드 더보기 페이지|CRD0000551(강력 추천 Hot 게임)/detail|
+|detail_pop| 상세 하단 > 인기상품|detail_pop|
+|detail_buy| 상세 하단 > 함께 구매한 상품|detail_buy|
+|detail_view| 상세 하단 > 함께 본 상품|detail_view|
+|detail_dev| 상세 하단 > 동일 개발자 상품|detail_dev|
+|detail_free| 상세 하단 > 자유 이용 상품|detail_free|
+|artist_detail| 가수 상세|artist_detail|
+|album_detail| 앨범 상세|album_detail|
 
 
 ```{javascript}
