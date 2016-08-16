@@ -97,7 +97,7 @@ ga('send', 'pageview');
 - 일반 이벤트는 웹에서 처리한다.  (`ga('send', 'event')` )
 
 
-## 샵클 Transactions 
+## Transactions 
 향상된 전자 상거래 기준으로 `HIT`를 수집, 발행
 
 ### impressionFieldObject
@@ -111,7 +111,7 @@ ga('send', 'pageview');
 |list	|text	|No	|`{{cardID}}` ( `{{cardLabel}}` ) |CRD0000551(강력 추천 Hot 게임)|
 |brand	|text	|No	|판매사명|Longtu Korea Inc.|
 |category	|text	|No	|모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `게임/롤플레잉`|
-|variant	|text	|No	|쇼핑 등에서 A/B 테스트용으로 사용`??` |black color|
+|variant	|text	|No	|노출 위치`??`|메인/이벤트|
 |position	|integer	|No	|몇번째 아이템인지를 위부터 [1~#] |1|
 |price	|currency	|No	|유료인 경우, 상품 가격|2000|
 
@@ -121,7 +121,7 @@ ga('send', 'pageview');
 |List type|Description|Sample|
 |-----|-----|-----|
 |search_results|검색결과|Search_results|
-|`{{cardID}}` ( `{{cardLabel}}` )| 카즈 |CRD0000551(강력 추천 Hot 게임)|
+|`{{cardID}}` ( `{{cardLabel}}` )| 카드 |CRD0000551(강력 추천 Hot 게임)|
 
 
 
