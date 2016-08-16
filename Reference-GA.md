@@ -128,8 +128,8 @@ ga('send', 'pageview');
 |detail_view| 상세 하단 > 함께 본 상품|detail_view|
 |detail_dev| 상세 하단 > 동일 개발자 상품|detail_dev|
 |detail_free| 상세 하단 > 자유 이용 상품|detail_free|
-|artist_detail| 가수 상세|artist_detail|
-|album_detail| 앨범 상세|album_detail|
+|artist| 가수 상세|artist|
+|album| 앨범 상세|album|
 
 
 ```{javascript}
