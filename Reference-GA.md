@@ -92,7 +92,7 @@ ga('send', 'pageview');
 
 ## Events
 
-> - 중요 이벤트는 기본적으로 firebase 로 low data를 수집한다. 
+> - 중요 이벤트는 기본적으로 firebase 로 raw data를 수집한다. 
 	- 중요 이벤트란, 다운로드/구매/환불 등 [Transaction](#Transactions)에 해당 하는 이벤트를 의미한다.
 - 일반 이벤트는 웹에서 처리한다.  (`ga('send', 'event')` )
 
