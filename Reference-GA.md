@@ -318,7 +318,7 @@ ga('ec:addProduct', {
 > 상품정보에 자동 또는 사용자의 onClick 이벤트로 선택돼서 보여지는 프로모션 정보를 아래와 같은 정보로 전달함
 
 |Key    |Value Type |Required   |Description|Sample|
-|--|--|--|--|--|
+|-----|-----|-----|-----|-----|
 |id |text   |Yes*   |선택된 프로모션의 ID |CID2016030100001|
 |name   |text   |Yes*   |프로모션 이름  |런칭 기념 100% 캐시백|
 
