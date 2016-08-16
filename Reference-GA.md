@@ -51,8 +51,10 @@ ga('send', 'pageview');
 
 |param|M/O|example|details|
 |-----|-----|-----|-----|
+|v|M|1|Measurement Protocol Version (1로 고정)|
 |tid|M|UA-XXXXXXX-5|UA코드|
 |cid|M|b9b4f9ed-606a-4286-bf93-9a3501f4f9f7|기기식별자(UUID)|
+|t|M|pageview|HIT 타입|
 |userID|O|US201607200000000|사용자 식별자|
 
 
@@ -62,7 +64,7 @@ ga('send', 'pageview');
 
 |param|M/O|example|details|
 |-----|-----|-----|-----|
-|ds|M|ONEstore|고정|
+|ds|M|ONEstore|Data source(고정)|
 |dp|M|/mobilepoc/apps/appsDetail.omp?scYn=`activity명`&prodId=0000701805 |{동일한 역할을 하는 web화면의 주소}?scYn={activity명}&{기타param}={값}|
 |dt|M|상세페이지: 검과마법 for kakao|{activityLabel}: {상품명}|
 |ua|M|ONEstore/5.0.4 (Linux; Android 6.0.1; Nexus 6P Build/IMM76B) OSS/5.10 carrier/SKT|ONEstore/{OSC버전} (Linux; {Android Version}; {device Info})<br />OSS/{OSS version} carrier/{통신사}|
