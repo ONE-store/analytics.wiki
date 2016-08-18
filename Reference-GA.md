@@ -191,8 +191,8 @@ $('객채').click(function(){
 |Key	|Type	|Required	|Description|sample|
 |-----|-----|-----|-----|-----|
 |id	|String|Yes*	| Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
-|name|	한글 50자, 영문 100자 이내	|Yes*	|`{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|체력회복 물약|
-|brand	|text	|No	|모상품명|히트|
+|name|	한글 50자, 영문 100자 이내	|Yes*	|`{모상품명}/{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|히트/체력회복 물약|
+|brand	|text	|No	|개발사명|NEXON|
 
 
 ```{javascript}
