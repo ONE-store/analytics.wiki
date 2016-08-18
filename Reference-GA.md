@@ -45,7 +45,7 @@ ga('send', 'pageview');
 
 ### 앱 (샵 클라이언트)
 
-자바스크립트도 마친가지지만 GA라이브러리는 데이터를 긁어다가 GA의 'Measurement Protocol' wrapping 해서 보내주는 역할을 한다. ONE스토어의 경우는 웹사이트 view를 중심으로 데이터를 분석할 것 이므로 `App->analytics.js` 로 보낼 수 있는 데이터 규격을 추가한다. 
+자바스크립트도 마찬가지지만 GA라이브러리는 데이터를 긁어다가 GA의 'Measurement Protocol'로 wrapping 해서 보내주는 역할을 한다. ONE스토어의 경우는 웹사이트 view를 중심으로 데이터를 분석할 것 이므로 `App->analytics.js` 로 보낼 수 있는 데이터 규격을 추가한다. 
 
 **Basic parameter** 
 
@@ -121,7 +121,10 @@ ga('send', 'pageview');
 
 |List type|Description|Sample|
 |-----|-----|-----|
-|search_results|검색결과|Search_results|
+|search_results|검색결과(통합검색)|Search_results|
+|search_results_detail|검색결과(카테고리)|Search_results_detail|
+|search_results_front|실시간 급상승 검색어|Search_front|
+|search_results_theme|테마 검색어|Search_theme|
 |`{{cardID}}` ( `{{cardLabel}}` )| 카드 |CRD0000551(강력 추천 Hot 게임)|
 |`{{cardID}}` ( `{{cardLabel}}` )/detail| 카드 더보기 페이지|CRD0000551(강력 추천 Hot 게임)/detail|
 |`{{AID}}`(`{{상품명}}`)/pop| 상세 하단 > 인기상품|OA00699045(검과마법 for Kakao)/pop|
@@ -184,7 +187,7 @@ $('객채').click(function(){
 |variant	|text	|No	|`??`|`banner 표시 or not`|
 |price	|currency	|No	|유료인 경우, 상품 가격|2000|
 |quantity	|integer	|No	|멀티 구매의 경우 갯수를 사용함|2|
-|coupon	|text	|No	|상품 단위로 제공되는 프로모션ID |`promo_121212`|
+|coupon	|text	|No	|상품 단위로 제공되는 프로모션ID(결제완료 오퍼링?) |`promo_121212`|
 
 > `??` PP의 경우, brand와 name을 다르게 씀.. 어떻게 통일을?
 > 
