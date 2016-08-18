@@ -281,9 +281,9 @@ ga('ec:setAction', 'purchase', {
 
 - - -
 
-## 인앱결제(PP) Transactions
+## 유료결제(PP) Transactions
 
-> 인앱결제의 경우, impression, product, purchase 가 달라짐
+> 유료결제의 경우, impression, product, purchase 가 달라짐
  
 
 
@@ -361,7 +361,7 @@ $('할인선택_버튼').click(function(){
 });
 ```
 
-#### 2. 주 결제 방법 선택 
+#### 2. 주 결제 방법 선택 `??` step을 나눌 필요가 있을지? 
 
 ```{javascript}
 
@@ -374,7 +374,7 @@ $('주결제선택_버튼').click(function(){
 });
 ```
 
-#### 3. 결제 완료 (영수증) `??` step을 나눌 필요가 있을지? 결제완료로 합치는 방법은?
+#### 3. 결제 완료 (영수증) 
 
 ```{javascript}
 
