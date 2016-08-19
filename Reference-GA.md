@@ -45,6 +45,8 @@ ga('send', 'pageview');
 
 ### 앱 (샵 클라이언트)
 
+`??` dp 미사용시 MP 사용여부 재검토 필요
+
 자바스크립트도 마찬가지지만 GA라이브러리는 데이터를 긁어다가 GA의 'Measurement Protocol'로 wrapping 해서 보내주는 역할을 한다. ONE스토어의 경우는 웹사이트 view를 중심으로 데이터를 분석할 것 이므로 `App->analytics.js` 로 보낼 수 있는 데이터 규격을 추가한다. 
 
 **Basic parameter** 
@@ -96,7 +98,7 @@ ga('send', 'pageview');
 > - 중요 이벤트는 기본적으로 firebase 로 raw data를 수집한다. 
 	- 중요 이벤트란, 다운로드/구매/환불 등 [Transaction](#Transactions)에 해당 하는 이벤트를 의미한다.
 - 일반 이벤트는 웹에서 처리한다.  (`ga('send', 'event')` )
-- AOM을 GA Event로 처리.
+- AOM을 GA Event로 처리. 
 
 ## Transactions 
 향상된 전자 상거래 기준으로 `HIT`를 수집, 발행
@@ -135,6 +137,8 @@ ga('send', 'pageview');
 |`{{artistId}}`(`{{가수명}}`)| 가수 상세|12345(소녀시대)|
 |`{{albumId}}`(`{{앨범명}}`)| 앨범 상세|56789(다시 만난 세계)|
 
+`??` list_reference를 자동으로 채울 수 있을지 확인 필요
+`??` Impression을 클릭과 분리해서 남길 수는 없나?
 
 ```{javascript}
 
@@ -184,10 +188,10 @@ $('객채').click(function(){
 |name	|text	|Yes*	|상품명|검과마법 for Kakao|
 |brand	|text	|No	|판매사명|Longtu Korea Inc.|
 |category	|text	|No	|모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `게임/롤플레잉`|
-|variant	|text	|No	|`??`|`banner 표시 or not`|
+|variant	|text	|No	|미사용||
 |price	|currency	|No	|유료인 경우, 상품 가격|2000|
 |quantity	|integer	|No	|멀티 구매의 경우 갯수를 사용함|2|
-|coupon	|text	|No	|상품 단위로 제공되는 프로모션ID(결제완료 오퍼링?) |`promo_121212`|
+|coupon	|text	|No	|상품 단위로 제공되는 프로모션ID(결제완료 오퍼링 등 이벤트) |`promo_121212`|
 
 > `??` PP의 경우, brand와 name을 다르게 씀.. 어떻게 통일을?
 > 
@@ -244,10 +248,10 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 
 |Action	|Description|Location|
 |-----|-----|-----|
-|click	|상품 정보 클릭 |리스트 목록, 상품 상세 등|
-|detail	|더보기 클릭 |카드 더보기|
+|click	|각종 클릭 |다종다양|
+|detail	|상품상세 진입 |리스트 목록, 상품 상세 등|
 |checkout	|결제 첫 페이지 진입|제품 상세 or 상품 내 결제화면 -> 유료결제|
-|checkout_option|결제 옵션전달	|유료결제|
+|checkout_option|결제 옵션전달	|유료결제(미사용 예정)|
 |purchase	|결제 완료|무료상품 다운로드 or 유료결제|
 |refund	|환불 버튼 클릭|어드민|
 |promo_click|프로모션 배너 클릭|상세 페이지|`??`
@@ -260,9 +264,9 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 |id	|text	|Yes*	|TxID|`TSTORE00420160301000001`|
 |affiliation	|text	|No	|판매사 정보(`EXPO_SELLER_NM`)|Longtu Korea Inc.|
 |revenue	|currency	|No	|거래금액, 무료 다운로드의 경우 0|2000|
-|tax	|currency	|No	|세금|`??` 10%를 계산해줄까..?|
+|tax	|currency	|No	|세금|`??`미사용 예정. 다른 값으로 대체할 수 있으면 대체.|
 |coupon	|text	|No	|구매 당시 사용한 쿠폰번호|`coupon20160720`|
-|list	|text	|No	|`?? 쓸 일이 있나? 리스트 타입을 한 번 더 남길까? `The list that the associated products belong to. Optional.
+|list	|text	|No	|상품이 노출된 리스트명||
 |step	|integer	|No	|유료결제에서 사용하는 step 옵션||
 |option	|text	|No	|유료결제에서 사용하는 추가 기능||
 
@@ -300,8 +304,8 @@ ga('ec:setAction', 'purchase', {
 |Key    |Type   |Required   |Description|sample|
 |-----|-----|-----|-----|-----|
 |id |String|Yes*   | Product SKU<br/><br/>`{aid}/{product_id}` |OA00698376/0000000011| 
-|name|  한글 50자, 영문 100자 이내  |Yes*   |`{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|체력회복 물약|
-|brand  |text   |No |모상품명|히트|
+|name|  한글 50자, 영문 100자 이내  |Yes*   |`{모상품명}/{인앱상품명}` <br/> <br/>**개발자가 전달한 인앱이름이 없으면 개발자센터에 등록된 것을 활용함**|체력회복 물약|
+|brand	|text	|No	|개발사명|NEXON|
 |category   |text   |No |모상품 카테고리 정보<br/><br/>`/`를 이용해서 아래와 같이 표시 <br /><br />`{카테고리}/{세부카테고리}`| `게임/롤플레잉`|
 |price  |currency   |No |상품가격|2000|
 |variant|text|No|개발사 TID|ex) T_BPAY_03_201606090588479|
@@ -345,39 +349,26 @@ ga('ec:addProduct', {
 $('할인선택_버튼').click(function(){
     ga('ec:setAction','checkout', {
         /* 
-        할인 및 보조 결제 수단은 1
+        결제 수단은 1
         + 로 구분해서 옵션명을 전달
         
-        'step': 1, 
         'option': '할인 및 결제수단:' + {{결제수단 숫자}},
         'dimension1': '할인명',
         'metric1': 할인금액
         */
         
-        'step': 1, 
-        'option': '할인 및 결제수단:' + "2",
+        'option': '할인 및 결제수단:' + "3",
         'dimension1': 'OK캐시백',
         'metric1': "5000",
         'dimension2': '문화상품권',
         'metric2': "5000"
+        'dimension3': 'DCB',
+        'metric3': "5000"
     });
 });
 ```
 
-#### 2. 주 결제 방법 선택 `??` step을 나눌 필요가 있을지? 
-
-```{javascript}
-
-$('주결제선택_버튼').click(function(){
-    ga('ec:setAction','checkout_option',
-    {
-        'step': 2,
-        'option': '네이버페이'
-    });
-});
-```
-
-#### 3. 결제 완료 (영수증) 
+#### 2. 결제 완료 (영수증) 
 
 ```{javascript}
 
@@ -385,7 +376,6 @@ ga('ec:setAction', 'purchase', {
     'id': 'TSTORE00420160301000001',
     'affiliation': '(주)넥슨',
     'revenue': '20000',
-    // 검토 대상
     'coupon': 'CID2016030100001'
 });
 ```
