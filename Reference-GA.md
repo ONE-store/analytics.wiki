@@ -96,7 +96,7 @@ ga('send', 'pageview');
 > - 중요 이벤트는 기본적으로 firebase 로 raw data를 수집한다. 
 	- 중요 이벤트란, 다운로드/구매/환불 등 [Transaction](#Transactions)에 해당 하는 이벤트를 의미한다.
 - 일반 이벤트는 웹에서 처리한다.  (`ga('send', 'event')` )
-
+- AOM을 GA Event로 처리.
 
 ## Transactions 
 향상된 전자 상거래 기준으로 `HIT`를 수집, 발행
@@ -244,8 +244,8 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 
 |Action	|Description|Location|
 |-----|-----|-----|
-|click	|상품 정보 클릭 |리스트 목록|
-|detail	|더보기 클릭 |상세 페이지<br />`??`카드의 더보기는?|
+|click	|상품 정보 클릭 |리스트 목록, 상품 상세 등|
+|detail	|더보기 클릭 |카드 더보기|
 |checkout	|결제 첫 페이지 진입|제품 상세 or 상품 내 결제화면 -> 유료결제|
 |checkout_option|결제 옵션전달	|유료결제|
 |purchase	|결제 완료|무료상품 다운로드 or 유료결제|
@@ -262,7 +262,7 @@ ONE스토어에서 사용하는 Product and Promotion Action 종류
 |revenue	|currency	|No	|거래금액, 무료 다운로드의 경우 0|2000|
 |tax	|currency	|No	|세금|`??` 10%를 계산해줄까..?|
 |coupon	|text	|No	|구매 당시 사용한 쿠폰번호|`coupon20160720`|
-|list	|text	|No	|`?? 쓸 일이 있나?`The list that the associated products belong to. Optional.
+|list	|text	|No	|`?? 쓸 일이 있나? 리스트 타입을 한 번 더 남길까? `The list that the associated products belong to. Optional.
 |step	|integer	|No	|유료결제에서 사용하는 step 옵션||
 |option	|text	|No	|유료결제에서 사용하는 추가 기능||
 
